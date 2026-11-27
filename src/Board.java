@@ -36,17 +36,22 @@ public class Board {
     @Override
     public String toString() {
         String s = "";
-        for (int i = 0; i < pieces.length; i++) {
+        for (int i = pieces.length - 1; i >= 0; i--) {
+            s+= (i+1) + " ";
             for (int j = 0; j < pieces[0].length; j++) {
                 if (pieces[i][j] == null) {
-                    s += "| " + " |";
+                    s += "|  " + " |";
                 } else {
                     s += "| " + pieces[i][j].getIcon() + " |";
                 }
             }
-            s += "\n";
-
+            s += "\n" + "  ----------------------------------------" + "\n";
         }
+        s+= " ";
+        for (char c = 'A'; c <= 'H'; c++) {
+            s+= "   "+c + " ";
+        }
+
         return s;
     }
 }
