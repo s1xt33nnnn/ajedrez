@@ -37,7 +37,7 @@ public class Board {
     public String toString() {
         String s = "";
         for (int i = pieces.length - 1; i >= 0; i--) {
-            s+= (i+1) + " ";
+            s += (i + 1) + " ";
             for (int j = 0; j < pieces[0].length; j++) {
                 if (pieces[i][j] == null) {
                     s += "|  " + " |";
@@ -47,11 +47,24 @@ public class Board {
             }
             s += "\n" + "  ----------------------------------------" + "\n";
         }
-        s+= " ";
+        s += " ";
         for (char c = 'A'; c <= 'H'; c++) {
-            s+= "   "+c + " ";
+            s += "   " + c + " ";
         }
 
         return s;
+    }
+
+    public boolean movePiece(Movement movement) {
+        if (pieces[movement.rowOrig][movement.rowDest] != movement.piece
+                || movement.rowOrig < 1 || movement.rowOrig > 8
+                || movement.columnOrig < 1 || movement.columnOrig > 8
+                || movement.rowDest < 1 || movement.rowDest > 8
+                || movement.columnDest < 1 || movement.columnDest > 8) {
+            return false;
+        }
+        pieces[movement.rowDest - 1][movement.columnDest - 1] = movement.piece;
+        pieces[movement.rowOrig - 1][movement.columnOrig - 1] = null;
+        return true;
     }
 }
