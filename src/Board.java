@@ -56,7 +56,7 @@ public class Board {
     }
 
     public boolean movePiece(Movement movement) {
-        if (pieces[movement.rowOrig][movement.rowDest] != movement.piece
+        if (!pieces[movement.rowOrig][movement.rowDest].toString().equals(movement.piece.toString())
                 || movement.rowOrig < 1 || movement.rowOrig > 8
                 || movement.columnOrig < 1 || movement.columnOrig > 8
                 || movement.rowDest < 1 || movement.rowDest > 8
