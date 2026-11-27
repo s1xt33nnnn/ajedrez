@@ -1,12 +1,52 @@
 public class Board {
     private Piece[][] pieces;
 
-    public Board(Piece[][] pieces) {
+    public Board() {
         pieces = new Piece[8][8];
         for (int i = 2; i <= 5; i++) {
-            for (int j = 1; j < pieces[0].length; j++) {
+            for (int j = 0; j < pieces[0].length; j++) {
                 pieces[i][j] = null;
             }
         }
+        for (int i = 0; i < pieces[0].length; i++) {
+            pieces[1][i] = new Piece(Color.WHITE, TypeOfPiece.PAWN);
+            pieces[6][i] = new Piece(Color.BLACK, TypeOfPiece.PAWN);
+        }
+        //NO NIGGAS
+        pieces[0][0] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
+        pieces[0][1] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
+        pieces[0][2] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
+        pieces[0][3] = new Piece(Color.WHITE, TypeOfPiece.KING);
+        pieces[0][4] = new Piece(Color.WHITE, TypeOfPiece.QUEEN);
+        pieces[0][5] = new Piece(Color.WHITE, TypeOfPiece.BISHOP);
+        pieces[0][6] = new Piece(Color.WHITE, TypeOfPiece.KNIGHT);
+        pieces[0][7] = new Piece(Color.WHITE, TypeOfPiece.TOWER);
+        //NIGGAS
+        pieces[7][0] = new Piece(Color.BLACK, TypeOfPiece.TOWER);
+        pieces[7][1] = new Piece(Color.BLACK, TypeOfPiece.KNIGHT);
+        pieces[7][2] = new Piece(Color.BLACK, TypeOfPiece.BISHOP);
+        pieces[7][3] = new Piece(Color.BLACK, TypeOfPiece.KING);
+        pieces[7][4] = new Piece(Color.BLACK, TypeOfPiece.QUEEN);
+        pieces[7][5] = new Piece(Color.BLACK, TypeOfPiece.BISHOP);
+        pieces[7][6] = new Piece(Color.BLACK, TypeOfPiece.KNIGHT);
+        pieces[7][7] = new Piece(Color.BLACK, TypeOfPiece.TOWER);
+    }
+
+
+    @Override
+    public String toString() {
+        String s = "";
+        for (int i = 0; i < pieces.length; i++) {
+            for (int j = 0; j < pieces[0].length; j++) {
+                if (pieces[i][j] == null) {
+                    s += "| " + " |";
+                } else {
+                    s += "| " + pieces[i][j].getIcon() + " |";
+                }
+            }
+            s += "\n";
+
+        }
+        return s;
     }
 }

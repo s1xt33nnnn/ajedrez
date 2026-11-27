@@ -1,6 +1,8 @@
 public class Main {
     public static void main(String[] args) {
-        Piece piece = new Piece(Color.BLACK, TypeOfPiece.KNIGHT);
-        System.out.println(piece);
+        Board board = new Board();
+        System.out.println(board);
+        Movement movement = new Movement();
+        System.out.println(movement);
     }
 }
