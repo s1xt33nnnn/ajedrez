@@ -56,15 +56,18 @@ public class Board {
     }
 
     public boolean movePiece(Movement movement) {
-        if (!pieces[movement.rowOrig][movement.rowDest].toString().equals(movement.piece.toString())
-                || movement.rowOrig < 1 || movement.rowOrig > 8
-                || movement.columnOrig < 1 || movement.columnOrig > 8
-                || movement.rowDest < 1 || movement.rowDest > 8
-                || movement.columnDest < 1 || movement.columnDest > 8) {
+        int originCol = movement.columnOrig - 64;
+        int endCol = movement.columnDest - 64;
+
+        if (!pieces[movement.rowDest - 1][originCol - 1].toString().equals(movement.piece.toString())
+                || movement.rowOrig < 1 || movement.rowOrig > 8 ||
+                originCol < 1 || originCol > 8 ||
+                movement.rowDest < 1 || movement.rowDest > 8 ||
+                endCol < 1 || endCol > 8) {
             return false;
         }
-        pieces[movement.rowDest - 1][movement.columnDest - 1] = movement.piece;
-        pieces[movement.rowOrig - 1][movement.columnOrig - 1] = null;
+        pieces[movement.rowDest - 1][endCol - 1] = movement.piece;
+        pieces[movement.rowOrig - 1][originCol - 1] = null;
         return true;
     }
 }
